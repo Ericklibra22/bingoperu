@@ -1,0 +1,8 @@
+{
+  "name": "Copy of final",
+  "description": "Plataforma inteligente para la gestión y entretenimiento de Bingo, integrada con Gemini 3 Pro para cantadas dinámicas y análisis de juegos.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
