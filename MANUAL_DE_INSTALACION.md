@@ -1,61 +1,39 @@
 
-# 🎰 Manual de Instalación: Bingo Perú AI (AWS Cloud Package)
+# 🎰 Manual de Instalación: Bingo Perú AI (AWS Cloud Ready)
 
-Este paquete ha sido diseñado para un despliegue optimizado en la nube de Amazon Web Services.
+Este paquete ha sido optimizado para evitar errores de arranque en AWS.
+
+---
+
+## 🆘 Solución a la "Pantalla Negra" en AWS
+Si después de subir los archivos ves una pantalla negra, el problema es que AWS (Amplify/CloudFront) no sabe cómo manejar las rutas internas de React. **DEBES APLICAR ESTE PASO**:
+
+1. **AWS Amplify Console**: Ve a "App settings" > "Rewrites and redirects".
+2. Haz clic en **Edit** y añade esta regla:
+   - **Source address**: `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json)$)([^.]+$)/>`
+   - **Target address**: `/index.html`
+   - **Type**: `200 (Rewrite)`
+3. Guarda los cambios. Esto asegura que cualquier ruta que no sea un archivo físico cargue el `index.html`.
 
 ---
 
-## 🚀 Pasos para Instalar en AWS Amplify
+## 🚀 Proceso de Instalación Correcta
 
-1.  **Repositorio**: Sube este código a un repositorio de GitHub, GitLab o Bitbucket.
-2.  **Consola AWS**: Entra a [AWS Amplify Console](https://console.aws.amazon.com/amplify/home).
-3.  **Nueva App**: Haz clic en "New App" > "Host web app".
-4.  **Conexión**: Conecta tu repositorio y selecciona la rama `main`.
-5.  **Configuración de Build**: Amplify detectará automáticamente el archivo `amplify.yml` incluido en este paquete. No necesitas cambiar nada.
-6.  **Variables de Entorno**: 
-    - Ve a "App settings" > "Environment variables".
-    - Crea la variable `API_KEY` con tu llave de Google Gemini.
-7.  **Redirecciones (Crítico)**:
-    - Ve a "Rewrites and redirects".
-    - Asegúrate de que exista una regla: 
-      `Source: /<*>`, `Target: /index.html`, `Type: 200 (Rewrite)`.
+1. **Sube los archivos**: Coloca todos los archivos en tu bucket S3 o repositorio conectado a Amplify.
+2. **Acceso Inicial**: Entra a tu dominio. Si ves el portal de "Sistema Bloqueado", haz clic en **Abrir Instalador Maestro**.
+3. **Instalador Inteligente**:
+   - Se abrirá `installer.html`.
+   - El sistema ejecutará diagnósticos de IA y almacenamiento.
+   - Define la contraseña para **Ericklibra22** (Esta contraseña será la que uses para entrar al Panel Admin).
+   - El sistema inyectará automáticamente los S/ 50,000 de balance inicial.
+4. **Finalizar**: Una vez que el instalador marque 100%, haz clic en "Entrar al Bingo".
 
-## 📦 Configuración de S3 (Hosting Estático)
+## 🔑 Variables de Entorno
+Asegúrate de configurar `API_KEY` en AWS Amplify > Environment Variables para activar las cantadas de voz de la IA.
 
-Si decides no usar Amplify y prefieres S3 directo:
-
-1. **Bucket Policy**: En la pestaña de permisos del Bucket, debes aplicar esta política para que los archivos sean legibles por el público:
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": "*",
-      "Action": "s3:GetObject",
-      "Resource": "arn:aws:s3:::NOMBRE_DE_TU_BUCKET/*"
-    }
-  ]
-}
-```
-2. **CORS**: Para que la IA y las fuentes carguen correctamente, añade esta configuración CORS en S3:
-```json
-[
-  {
-    "AllowedHeaders": ["*"],
-    "AllowedMethods": ["GET", "HEAD"],
-    "AllowedOrigins": ["*"],
-    "ExposeHeaders": []
-  }
-]
-```
-
-## 🔒 Certificados SSL y Audio
-AWS Amplify proporciona certificados SSL (HTTPS) gratuitos. Es **obligatorio** usarlos para que la IA pueda "cantar" los números, ya que los navegadores bloquean el audio en conexiones `http://`.
-
-## 🛠️ Modo de Recuperación AWS
-Si necesitas reiniciar la configuración inicial en el dominio de AWS, accede a:
-`https://tu-app-id.amplifyapp.com/?setup=true`
+## 🛠️ Modo de Recuperación Forzada
+Si por algún motivo necesitas reinstalar todo, escribe en la consola de tu navegador:
+`localStorage.clear(); location.reload();`
 
 ---
-**Desarrollado por Nexus Engine v3.2 - AWS Cloud Certified Architecture.**
+**Nexus Engine v4.5 - AWS Cloud Support.**
